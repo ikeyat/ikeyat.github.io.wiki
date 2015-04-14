@@ -35,7 +35,7 @@ http://www.infoq.com/jp/articles/GS-Collections-by-Example-1
 * 選択観点は「ITサービス運営」、「品質」、「技術」。「ITサービス運営」のモデルの紹介はDevOps、Agile、Lean Startupを簡潔に説明できるものでちょっとした感動を覚えた。
 * 最小公倍数でなく最大公約数。妥協せずあきらめない。→同感したことに安堵。
 
-### jBatch実践⼊⾨
+### jBatch実践入門
 * 選択理由：Spring Batchを思い出す＋Spring Batchへの私が持っていた課題の答えがあるか期待した。
 * 私が感じていた以下の課題の答えはなかった。ただFAQとしていずれも紹介されており、私がとんちんかんでないことが分かり少し安心。
  * 複数種類（複数ファイル、複数TBL）の入力、出力があった場合、Reader/Writerに当てはまらなくなることへの対応。（過去事例ではJPAを使っていたこともあり、やむなくProcessorでWriteしてしまった。ReadはJOINでしのいだ）
