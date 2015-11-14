@@ -177,4 +177,111 @@ https://jjug.doorkeeper.jp/events/33374
 	* 装置紹介のセッションはキャンセルになってしまった
 
 
+# Java EE前半 (Agetsuma)
+
+* Servlet 4.0
+	* HTTP/2通信に対応
+		* １つのコネクションに複数のStreamが存在
+		* Stream idにより、streamを特定する
+	* Servletの変更
+		* １リクエスト、１レスポンスの法則は崩れないためServletの大幅な変更はない
+		* stream idをrequestから取得できるようになる
+	* Server Push Event
+		``PushBuilder`` でSSEに対応
+* JAX-RS 2.1
+	* 非同期クライアントAPI
+		* 並列で依存関係のあるAPIを呼ぶ場合(並行する相手のAPIを待ってから次のAPI)
+		* Jerseyの実装済みAPIの標準化
+			* ``rx()``　により返却される ``CompletionStage`` を使用
+			* Java EE風に ``@FinalResult``, ``@PartialResult``			
+	*　Non-blocking
+		* ブロック中はCPUは使わないが、メモリが1MBほど消費される
+		* 本当に必要か？という議論も
+			* NIOをユーザから隠蔽したほうが良いのでは？
+* JMS 2.1
+	* 課題：MessageListenerの実装が必須＋キャスト
+	* ``@JMSQueueLisener(destinationLookup="xxx")``
+	* CDI管理Beanによるメッセージ扱い
+* JPA 2.2
+	* Date and Time API対応
+	* ``@NamedQuery`` のRepeatableアノテーション対応
+	* Scroll機能の対応
+		``q.getStreamResult().collect()``
+
+* WildFly Swarmの話（余談）
+	* Spring Boot風のJavaEE
+	* 2015/5にα版リリース
+	* 登場の背景
+		* Spring BootはSpringが機能豊富でpom.xmlの組み合わせが大変だった
+		* JavaEEのフルセットで使わない人向け
+	* pom.xml例
+		必要な機能の``wildfly-swarm-xx`` を<dependency>に追加
+	* mvn packageしてjar -jar target/xxx-swarm.jarでAP起動
+	* jarのフットプリントが大きくなるのが課題（100MB）
+	* カスタム設定はmainメソッドに書く（``Container`` オブジェクト）
+	* 設定値のデフォルトはSwarmのソースコードのxxxFraction.javaを見ればわかる
+		* standard.xmlのデフォルト値と同等
+	* JavaEE以外のFractionもある（logstash, Netflix、 etc...）
+	* JavaEEにもマイナーアップデートがほしいと感じた
+		* Springは機能追加が早い
+
+# Java EE後半 (Oonaga)
+
+* MVC1.0
+	* アクションベースのMVCフレームワーク
+		* ozarkがベース
+	* なぜJSFでなくMVC？
+		* JSFはcomponentベース
+		* actionベースの見通しの良さ、簡便さ、RESTとの親和性
+		* Front-endはWONTA（どうせ触らないから保守性期にするな）
+			* JSFは策定から時間が経っており時代遅れ？
+	* Controller
+		* JAX-RSのResourceとして実装
+			* ``@Path``, ``@Controller``, ``@View``
+	* Validation
+		* Bean Validation(JSR-349)を使用
+			* ``@Valid``, ``@ValidateOnExecution``
+			*  ``@ValidateOnExecution`` はJavaOneでは消えていたので、変更の可能性
+		* Errorのハンドリング方法
+			* ``ExceptionMapper`` で対応(共通的なハンドリング)
+			* ``BindingResult`` をController内で扱う(個別のハンドリング)
+	* View
+		* JSPとFacelet
+		* ViewはBYOVEなので、MVC1.0としてはViewを規定しない
+		* ``WEB-INF/views``
+	* Scope
+		* Controllerのスコープはrequest
+		* ``@RedirectScoped`` が追加される。redirect先に引き継がれる
+	* Event
+		* Observerパターンの採用
+		* ``@Observes``
+	* 感想
+		* FrameworkではなくAPI、薄め
+		* Post Strutsではない
+		* 入力チェックエラー時のフォーム画面戻し＋メッセージ表示が今の仕様ではしんどい
+			* エンタープライズで実用可能な厚さなのかは今後次第
+* JSON-P1.1
+	* JSON-P 1.0をアップデート
+		* トップレベルがオブジェクトか配列しかいれられなかった
+			* トップが値の場合はエラーとなってしまう問題
+	* APIの追加
+	* Builder patternを使用したJsonオブジェクトの変換
+		* 一度作成したJSONを与えることで、修正することができるようになった
+	* ポインタによるJSON操作APIの追加
+	* JSON-PATCH
+		* JSONへのパッチの当て方
+		*　2つのJSONのdiffを取る方法
+	* JSON-MERGE PATCH
+		* nullをマージすると削除扱い
+		* リバースパッチも可能
+	* JｓonをStreamで扱えるようにする
+		* ``JsonCollection``
+	* JSON PROCESSING IN PARSING
+		* Streamモデルによる大量JSONデータ処理へ対応
+	* JSON-PはJSONとJavaオブジェクトへのマッピング機能は持っていない
+		* JSON-Bでドラフト中
+			* ``Jsonb.toJson()`` , ``JsonBuilder``, ``JsonPlans``
+	* 感想
+		* JSON-P1.1はFWやライブラリ開発者向け
+		* JSON-Bは今更感が・・・
 
