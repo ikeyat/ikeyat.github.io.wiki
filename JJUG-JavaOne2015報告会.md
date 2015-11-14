@@ -1,3 +1,8 @@
+# JJUG JavaOne2015報告会メモ
+
+https://jjug.doorkeeper.jp/events/33374
+
+
 # Overall (Itou)
 
 * KeyNoteはマスコミで言われている通り、あまりKeyNoteでなかった
@@ -159,4 +164,17 @@
 * Reuse
 	* Streamはreuseができない！２回めに使おうとすると例外が発生
 * asXxx, toXxxが大量に用意されている（組み合わせ問題のため数が多い）
+
+
+# Java ME (Ooyama)
+
+* Java ME 8->8.2
+* Java SE Embedded -> jigsawへ移行
+* KeyNoteでMEのデモがなかったのは初めて
+* 各会場のセッションをRatingする機器
+	* Rasberry Piが装着されていた
+	* 実装はJava FX?
+	* 装置紹介のセッションはキャンセルになってしまった
+
+
 
