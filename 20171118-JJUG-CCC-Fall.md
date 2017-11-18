@@ -1,3 +1,5 @@
+http://www.java-users.jp/ccc2017fall/
+
 ## Spring Security
  * IPAのセキュリティ対策がどこまでカバーされるか。
  * そもそも管轄外のやつ、SQLインジェクションやメールヘッダインジェクションなど
