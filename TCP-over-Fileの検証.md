@@ -28,6 +28,7 @@ python file_comm.py 1 localhost 22 tmp/r tmp/w &
 ## そこにリクエストが飛んできたらファイルにリクエストを書き込む。
 ## 前に起動したクライアントがそれを処理してファイルにレスポンスが書かれたら、接続元にレスポンスを返却する）
 python file_comm.py 2 localhost 8080 tmp/w tmp/r 
+```
 
 ## Tips
 ### Ctrl+Cではプロセスが落ちない
