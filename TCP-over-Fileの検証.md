@@ -24,12 +24,13 @@ Usage: file_comm.py <mode> <ip_address> <tcp_port> <read_file> <write_file>
 ## 本当の接続先（以下の場合はlocalhost:22）にリクエストを投げ、レスポンスをファイルに書き込む）
 $ python file_comm.py 1 localhost 22 tmp/r tmp/w &
 
-## 次にサーバ （mode=2）を起動（あるポートで待ち受け（以下の場合はlocalhost:8080）をして、
+## 次にサーバ （mode=2）を起動。read/writeのファイルはクライアントと逆にする。
+## （あるポートで待ち受け（以下の場合はlocalhost:8080）をして、
 ## そこにリクエストが飛んできたらファイルにリクエストを書き込む。
 ## 前に起動したクライアントがそれを処理してファイルにレスポンスが書かれたら、接続元にレスポンスを返却する）
 $ python file_comm.py 2 localhost 8080 tmp/w tmp/r &
 
-## localhost:8080にアクセスしてみる
+## localhost:8080にアクセスしてみる(fileを経由してlocalhost:22にsshできるはず)
 ssh localhost -p 8080
 ```
 
@@ -40,4 +41,22 @@ ssh localhost -p 8080
 ### サーバの再起動時にAddress Already useエラーが出る
 おそらくポートのゾンビが残っている。killの後、１分くらいで消えるので少し待つか、違うポートに変える。
 
+### 以下のエラーが出る
+
+```
+Exception in thread file reader:
+Traceback (most recent call last):
+  File "/usr/lib/python2.7/threading.py", line 801, in __bootstrap_inner
+    self.run()
+  File "/usr/lib/python2.7/threading.py", line 754, in run
+    self.__target(*self.__args, **self.__kwargs)
+  File "file_comm.py", line 96, in file_reader
+    process_packet(part_before)
+  File "file_comm.py", line 173, in process_packet
+    conn_id = int(conn_id)
+ValueError: invalid literal for int() with base 10: ''
+```
+
+おそらく、サーバ側を先に起動してしまった場合にクライアント側で発生する模様。
+一度、クライアント、サーバ両方停止し、クライアント→サーバの順で起動すると良いはず。
 
