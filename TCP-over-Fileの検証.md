@@ -14,7 +14,7 @@ https://labs.mwrinfosecurity.com/tools/tcp-over-file-tunnel/
 ## 試してみた
 
 ```shell
-python file_comm.py
+$ python file_comm.py
 Usage: file_comm.py <mode> <ip_address> <tcp_port> <read_file> <write_file>
 
 	mode = 1 (client - connects to <tcp_port> on <ip_address>)
@@ -22,12 +22,12 @@ Usage: file_comm.py <mode> <ip_address> <tcp_port> <read_file> <write_file>
 
 ## まずクライアント（mode=1）を起動（ファイル経由できたリクエストを読み取って、
 ## 本当の接続先（以下の場合はlocalhost:22）にリクエストを投げ、レスポンスをファイルに書き込む）
-python file_comm.py 1 localhost 22 tmp/r tmp/w &
+$ python file_comm.py 1 localhost 22 tmp/r tmp/w &
 
 ## 次にサーバ （mode=2）を起動（あるポートで待ち受け（以下の場合はlocalhost:8080）をして、
 ## そこにリクエストが飛んできたらファイルにリクエストを書き込む。
 ## 前に起動したクライアントがそれを処理してファイルにレスポンスが書かれたら、接続元にレスポンスを返却する）
-python file_comm.py 2 localhost 8080 tmp/w tmp/r 
+$ python file_comm.py 2 localhost 8080 tmp/w tmp/r 
 ```
 
 ## Tips
