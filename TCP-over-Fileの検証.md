@@ -27,7 +27,10 @@ $ python file_comm.py 1 localhost 22 tmp/r tmp/w &
 ## 次にサーバ （mode=2）を起動（あるポートで待ち受け（以下の場合はlocalhost:8080）をして、
 ## そこにリクエストが飛んできたらファイルにリクエストを書き込む。
 ## 前に起動したクライアントがそれを処理してファイルにレスポンスが書かれたら、接続元にレスポンスを返却する）
-$ python file_comm.py 2 localhost 8080 tmp/w tmp/r 
+$ python file_comm.py 2 localhost 8080 tmp/w tmp/r &
+
+## localhost:8080にアクセスしてみる
+ssh localhost -p 8080
 ```
 
 ## Tips
