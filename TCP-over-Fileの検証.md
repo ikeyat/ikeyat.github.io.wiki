@@ -30,7 +30,9 @@ $ python file_comm.py 1 localhost 22 tmp/r tmp/w &
 ## 前に起動したクライアントがそれを処理してファイルにレスポンスが書かれたら、接続元にレスポンスを返却する）
 $ python file_comm.py 2 localhost 8080 tmp/w tmp/r &
 
-## localhost:8080にアクセスしてみる(fileを経由してlocalhost:22にsshできるはず)
+## localhost:8080にアクセスしてみる
+## fileを経由してlocalhost:22にsshできるはず。
+## 例では同一マシン内だが、共有フォルダを経由して別マシンでサーバを起動すれば・・・（略
 ssh localhost -p 8080
 ```
 
