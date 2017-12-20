@@ -1,0 +1,39 @@
+## やりたいこと
+共通ファイルサーバのファイルでしかコミュニケーションできない閉域網内のマシンとTCPで会話したい！
+
+* 例
+    * 閉域網内マシンからインターネットにアクセスしたい
+    * 閉域網外マシンから、閉域網内マシンへRDPしたい
+
+## ツール候補
+TCP-over-File Tunnel  
+https://labs.mwrinfosecurity.com/tools/tcp-over-file-tunnel/
+
+* pythonで書かれた、軽量なTCPのファイルトンネル
+
+## 試してみた
+
+```shell
+python file_comm.py
+Usage: file_comm.py <mode> <ip_address> <tcp_port> <read_file> <write_file>
+
+	mode = 1 (client - connects to <tcp_port> on <ip_address>)
+	mode = 2 (server - listens on <tcp_port> on <ip_address>)
+
+## まずクライアント（mode=1）を起動（ファイル経由できたリクエストを読み取って、
+## 本当の接続先（以下の場合はlocalhost:22）にリクエストを投げ、レスポンスをファイルに書き込む）
+python file_comm.py 1 localhost 22 tmp/r tmp/w &
+
+## 次にサーバ （mode=2）を起動（あるポートで待ち受け（以下の場合はlocalhost:8080）をして、
+## そこにリクエストが飛んできたらファイルにリクエストを書き込む。
+## 前に起動したクライアントがそれを処理してファイルにレスポンスが書かれたら、接続元にレスポンスを返却する）
+python file_comm.py 2 localhost 8080 tmp/w tmp/r 
+
+## Tips
+### Ctrl+Cではプロセスが落ちない
+``Ctrl+Z``のあと``kill -9 <pid>``が確実。
+
+### サーバの再起動時にAddress Already useエラーが出る
+おそらくポートのゾンビが残っている。killの後、１分くらいで消えるので少し待つか、違うポートに変える。
+
+
