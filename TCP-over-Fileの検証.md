@@ -12,6 +12,7 @@ https://labs.mwrinfosecurity.com/tools/tcp-over-file-tunnel/
 * pythonで書かれた、軽量なTCPのファイルトンネル
 
 ## 試してみた
+ドキュメントがほぼないので、ソースコードから使い方を以下のように推測。
 
 ```shell
 $ python file_comm.py
