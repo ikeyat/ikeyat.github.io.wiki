@@ -41,7 +41,7 @@ ssh localhost -p 8080
 ## Ctrl+Cではプロセスが落ちない
 ``Ctrl+Z``のあと``kill -9 <pid>``が確実。
 
-## サーバの再起動時にAddress Already useエラーが出る
+## サーバの再起動時にAddress Already in useエラーが出る
 おそらくポートのゾンビが残っている。killの後、１分くらいで消えるので少し待つか、違うポートに変える。
 
 ## 以下のエラーが出る
